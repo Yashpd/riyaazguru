@@ -1,5 +1,5 @@
 // Offline support: network first (so updates show up), cache as fallback.
-const CACHE = 'riyaazguru-v2';
+const CACHE = 'riyaazguru-v3';
 const FILES = [
   './',
   'index.html',

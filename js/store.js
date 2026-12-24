@@ -12,7 +12,7 @@ export const DEFAULTS = {
   tolerance: 25,
   micId: '',
   threshDb: -50,
-  speak: true,
+  speak: false, // screen-only prompts by default; spoken names are optional
   nameStyle: 'full',
   rangeLow: { id: 'P', oct: -1 },
   rangeHigh: { id: 'G', oct: 1 },
@@ -62,6 +62,11 @@ export function loadSettings() {
   const s = read(K_SETTINGS, {});
   const out = { ...DEFAULTS, ...s };
   for (const k of NESTED) out[k] = { ...structuredClone(DEFAULTS[k]), ...(s[k] || {}) };
+  // v3: spoken prompts were on by default before; switch everyone off once.
+  if (!s.quietV3) {
+    out.speak = false;
+    out.quietV3 = true;
+  }
   return out;
 }
 
