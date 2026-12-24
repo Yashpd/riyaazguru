@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14121c">
+  <title>RiyaazGuru</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Riyaaz<span>Guru</span></div>
+    <button class="sa-chip" id="saChip" title="Change Sa">Sa = <b id="saChipText">C3</b></button>
+    <div class="meter" title="Mic level"><div class="meter-fill" id="meterFill"></div><div class="meter-thresh" id="meterThresh"></div></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="riyaaz" class="active">Riyaaz</button>
+    <button data-tab="free">Free sing</button>
+    <button data-tab="progress">Progress</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <!-- ================= RIYAAZ ================= -->
+    <section id="tab-riyaaz" class="tab active">
+      <div id="rzPicker" class="setup wide">
+        <div class="picker-head">
+          <h2>What would you like to practise?</h2>
+          <p class="muted">Range: <b id="rangeLine"></b> · <a href="#" id="rangeLink">change</a></p>
+        </div>
+        <div class="picker" id="pickerGrid"></div>
+      </div>
+
+      <div id="rzSetup" class="setup" hidden>
+        <div class="card">
+          <button class="back" id="setupBack">← All exercises</button>
+          <h2 id="setupTitle"></h2>
+          <p class="muted" id="setupDesc"></p>
+          <div id="setupBody"></div>
+          <button class="primary big" id="setupStart">Start</button>
+          <p class="hint">Shortcuts while running: <kbd>Space</kbd> pause · <kbd>S</kbd> skip · <kbd>Esc</kbd> stop</p>
+        </div>
+      </div>
+
+      <div id="drillRun" class="run" hidden>
+        <div class="run-left">
+          <div class="run-top">
+            <span class="run-progress"></span>
+            <span class="run-score muted"></span>
+            <span class="spacer"></span>
+            <button class="pauseBtn">Pause</button>
+            <button class="skipBtn">Skip</button>
+            <button class="stopBtn danger">Stop</button>
+          </div>
+          <div class="block-line muted"></div>
+          <div class="prompt" id="promptCard">
+            <div class="prompt-label" id="promptLabel"></div>
+            <div class="prompt-name" id="promptName"></div>
+            <div class="prompt-status" id="promptStatus"></div>
+          </div>
+          <div class="result" id="resultCard" hidden>
+            <div class="verdict" id="verdict"></div>
+            <div class="detail" id="verdictDetail"></div>
+            <div class="needle" id="resultNeedle"><div class="needle-zone"></div><div class="needle-center"></div><div class="needle-mark"></div></div>
+          </div>
+        </div>
+        <div class="run-right"><canvas id="drillCanvas"></canvas></div>
+      </div>
+
+      <div id="seqRun" class="run" hidden>
+        <div class="run-left">
+          <div class="run-top">
+            <span class="run-progress"></span>
+            <span class="run-score muted"></span>
+            <span class="spacer"></span>
+            <button class="pauseBtn">Pause</button>
+            <button class="skipBtn">Skip</button>
+            <button class="stopBtn danger">Stop</button>
+          </div>
+          <div class="block-line muted"></div>
+          <div class="prompt seq" id="seqCard">
+            <div class="seq-title" id="seqTitle"></div>
+            <div class="tiles" id="seqTiles"></div>
+            <div class="prompt-status" id="seqStatus"></div>
+          </div>
+          <div class="result" id="seqResult" hidden>
+            <div class="verdict" id="seqVerdict"></div>
+            <div class="detail" id="seqDetail"></div>
+          </div>
+        </div>
+        <div class="run-right"><canvas id="seqCanvas"></canvas></div>
+      </div>
+
+      <div id="interstitial" class="setup" hidden>
+        <div class="card center">
+          <p class="muted">Next block</p>
+          <h2 class="inter-title" id="interTitle"></h2>
+          <p id="interSub" class="muted"></p>
+        </div>
+      </div>
+
+      <div id="drillSummary" class="setup" hidden>
+        <div class="card">
+          <h2 id="sumTitle">Session complete</h2>
+          <div class="big-score" id="sumScore"></div>
+          <div id="sumSuggest"></div>
+          <div id="sumTips" class="tips"></div>
+          <div id="sumBody"></div>
+          <div class="row">
+            <button class="primary" id="againBtn">Go again</button>
+            <button id="backBtn">All exercises</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FREE SING ================= -->
+    <section id="tab-free" class="tab">
+      <div class="free">
+        <div class="readout">
+          <div class="readout-swar" id="freeSwar">–</div>
+          <div class="readout-cents" id="freeCents"></div>
+          <div class="needle" id="freeNeedle"><div class="needle-zone"></div><div class="needle-center"></div><div class="needle-mark"></div></div>
+          <div class="readout-hz muted" id="freeHz"></div>
+        </div>
+        <canvas id="freeCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- ================= PROGRESS ================= -->
+    <section id="tab-progress" class="tab">
+      <div class="setup">
+        <div class="card">
+          <h2>Your swars</h2>
+          <p class="muted">All-time numbers from your Swarsthan drills. "Tendency" is your average offset when you sang the right swar: + means sharp, − means flat.</p>
+          <table class="table" id="statsTable"></table>
+        </div>
+        <div class="card">
+          <h2>Recent sessions</h2>
+          <table class="table" id="historyTable"></table>
+          <button class="danger subtle" id="resetProgress">Reset all progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section id="tab-settings" class="tab">
+      <div class="setup">
+        <div class="card">
+          <h2>Sa (tonic)</h2>
+          <div class="grid3">
+            <div class="field">
+              <label for="saNote">Note</label>
+              <select id="saNote"></select>
+            </div>
+            <div class="field">
+              <label for="saOct">Octave</label>
+              <select id="saOct"><option>2</option><option>3</option><option>4</option></select>
+            </div>
+            <div class="field">
+              <label for="saFine">Fine tune (¢)</label>
+              <input type="number" id="saFine" min="-50" max="50" step="1">
+            </div>
+          </div>
+          <p class="muted" id="saInfo"></p>
+          <button id="detectSa">Detect Sa from my voice</button>
+          <p class="hint" id="detectStatus">Sing a steady Sa for about 3 seconds after pressing.</p>
+          <p class="hint">Male voices usually use octave 3 (e.g. C3 ≈ 130.8 Hz). Female voices usually use octave 4.</p>
+        </div>
+
+        <div class="card" id="rangeCard">
+          <h2>Vocal range</h2>
+          <p class="muted">Exercises only ask for swars between these two. With <b>range stretch</b> on, Swarsthan sometimes asks for one swar just beyond either end. Land it 3 times out of 4 and I'll offer to extend your range.</p>
+          <div class="grid2">
+            <div class="field"><label for="rangeLow">Lowest comfortable swar</label><select id="rangeLow"></select></div>
+            <div class="field"><label for="rangeHigh">Highest comfortable swar</label><select id="rangeHigh"></select></div>
+          </div>
+          <button id="measureRange">Measure my range</button>
+          <p class="hint" id="rangeStatus">Set your Sa first. Then sing your lowest comfortable note, and after that your highest. Hold each for about 2 seconds.</p>
+        </div>
+
+        <div class="card">
+          <h2>Microphone</h2>
+          <div class="field">
+            <label for="micSel">Input device</label>
+            <select id="micSel"></select>
+          </div>
+          <div class="field">
+            <label for="thresh">Sensitivity: ignore sounds quieter than <b id="threshVal"></b></label>
+            <input type="range" id="thresh" min="-75" max="-20" step="1">
+            <p class="hint">Watch the level bar at the top. The white tick is this threshold. Set it above the room noise and the tanpura, but below your singing.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Voice prompts</h2>
+          <label class="inline"><input type="checkbox" id="speakOn"> Speak the swar name aloud</label>
+          <div class="field">
+            <label for="nameStyle">Names</label>
+            <select id="nameStyle"><option value="full">Full (Komal Nishad, Teevra Madhyam)</option><option value="short">Short (Komal Ni, Teevra Ma)</option></select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>About the notation</h2>
+          <p class="muted">S r R g G m M P d D n N: lowercase is komal, M is teevra Ma. A dot before a swar is mandra (.N). An apostrophe after it is taar (S'). Swar positions use natural (just) intonation. For example, Ga is 5/4 of Sa, 386¢, about 14¢ lower than on a harmonium.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="startOverlay">
+    <div class="overlay-card">
+      <div class="brand big">Riyaaz<span>Guru</span></div>
+      <p>Turn on your tanpura, then start the mic.</p>
+      <button class="primary big" id="startMic">Start microphone</button>
+      <p class="hint" id="startErr"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
